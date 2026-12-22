@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ATOK Saha</string>
+    <string name="tracking_channel">Konum paylaşımı</string>
+    <string name="tracking_notification">Konumunuz komuta merkeziyle paylaşılıyor</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ATOK Field</string>
+    <string name="tracking_channel">Location sharing</string>
+    <string name="tracking_notification">Sharing your location with the command centre</string>
+</resources>
