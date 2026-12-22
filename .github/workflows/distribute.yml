@@ -1,0 +1,58 @@
+name: distribute
+
+# Builds every client and publishes an install page on GitHub Pages:
+#   https://<owner>.github.io/<repo>/  → Android APK, iOS over-the-air install (itms-services), web console.
+# One-time setup: Settings → Pages → Source: "GitHub Actions". iOS signing: docs/mobile-distribution.md.
+on:
+  push:
+    branches: [main]
+    paths: [mobile/**, web/**, distribution/**, .github/workflows/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    uses: ./.github/workflows/web.yml
+  android:
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+  ios:
+    uses: ./.github/workflows/ios.yml
+    secrets: inherit
+
+  pages:
+    needs: [web, android, ios]
+    if: ${{ !cancelled() && needs.web.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: artifacts
+      - name: Assemble site
+        run: |
+          mkdir -p site/console
+          cp distribution/* site/
+          cp -R artifacts/web-dist/. site/console/
+          [ -f artifacts/android-apk/ATOK.apk ] && cp artifacts/android-apk/ATOK.apk site/
+          if [ -f artifacts/ios-ipa/SIGNED ]; then
+            cp artifacts/ios-ipa/ATOK.ipa artifacts/ios-ipa/manifest.plist site/
+          elif [ -f artifacts/ios-ipa/ATOK-unsigned.ipa ]; then
+            cp artifacts/ios-ipa/ATOK-unsigned.ipa site/
+          fi
+          echo "Build ${GITHUB_RUN_NUMBER} · ${GITHUB_SHA::7} · $(date -u +%Y-%m-%dT%H:%MZ)" > site/build.txt
+          ls -la site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

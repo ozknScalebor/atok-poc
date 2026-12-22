@@ -1,0 +1,42 @@
+name: backend
+
+on:
+  push:
+    branches: [main]
+    paths: [backend/**, .github/workflows/backend.yml]
+  pull_request:
+    paths: [backend/**, .github/workflows/backend.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build and test (contracts, AYDES simulator, server)
+        run: mvn -B -ntp verify
+      - name: Upload server and simulator jars
+        uses: actions/upload-artifact@v5
+        with:
+          name: backend-jars
+          path: |
+            backend/atok-server/target/atok-server-*.jar
+            backend/aydes-simulator/target/aydes-simulator-*-exec.jar
+          retention-days: 7
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: backend-test-reports
+          path: backend/**/target/surefire-reports/

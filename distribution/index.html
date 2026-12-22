@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ATOK PoC – install</title>
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f5f7fa; color: #1d2733; }
+    header { background: #0d3b66; color: #fff; padding: 1.2em; display: flex; align-items: center; gap: 1em; }
+    header img { width: 48px; height: 48px; border-radius: 10px; }
+    main { max-width: 720px; margin: auto; padding: 1em; }
+    .card { background: #fff; border-radius: 12px; padding: 1em 1.2em; margin: 1em 0; box-shadow: 0 1px 6px #0002; }
+    a.button { display: inline-block; background: #0d3b66; color: #fff; padding: .7em 1.2em; border-radius: 8px; text-decoration: none; margin: .3em 0; }
+    .hidden { display: none; }
+    .lang button { background: none; border: 1px solid #fff8; color: #fff; border-radius: 6px; padding: .2em .6em; }
+    small { color: #6b7785; }
+    code { background: #eef1f5; padding: 0 .3em; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<header>
+  <img src="icon-512.png" alt="" />
+  <div style="flex:1"><strong>ATOK</strong><br /><span data-en="Proof of concept – not for real operations" data-tr="Kavram kanıtlama – gerçek operasyon için değildir"></span></div>
+  <div class="lang"><button onclick="setLang('en')">EN</button> <button onclick="setLang('tr')">TR</button></div>
+</header>
+<main>
+  <section class="card">
+    <h2>Android</h2>
+    <p data-en="Android 12 or newer. Allow installs from your browser when asked." data-tr="Android 12 ve üzeri. Sorulursa tarayıcıdan yüklemeye izin verin."></p>
+    <a class="button" href="ATOK.apk" download data-en="Download APK" data-tr="APK indir"></a>
+  </section>
+
+  <section class="card">
+    <h2>iOS</h2>
+    <div id="ios-signed" class="hidden">
+      <p data-en="iOS 16 or newer. Open this page in Safari on a registered iPhone and tap Install. Then trust the app under Settings → General → VPN &amp; Device Management if asked."
+         data-tr="iOS 16 ve üzeri. Bu sayfayı kayıtlı bir iPhone'da Safari ile açıp Yükle'ye dokunun. Sorulursa Ayarlar → Genel → VPN ve Aygıt Yönetimi'nden uygulamaya güvenin."></p>
+      <a class="button" id="ios-install" href="#" data-en="Install on iPhone" data-tr="iPhone'a yükle"></a>
+    </div>
+    <div id="ios-unsigned" class="hidden">
+      <p data-en="No Apple signing certificate is configured yet, so only an unsigned IPA is available. Sign and install it with a sideloading tool and your Apple ID, or ask the team to add the signing secrets."
+         data-tr="Henüz Apple imza sertifikası tanımlı değil; yalnızca imzasız IPA var. Bir sideload aracı ve Apple kimliğinizle imzalayıp yükleyebilir ya da ekipten imza bilgilerinin eklenmesini isteyebilirsiniz."></p>
+      <a class="button" href="ATOK-unsigned.ipa" download data-en="Download unsigned IPA" data-tr="İmzasız IPA indir"></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-en="Command console (web)" data-tr="Komuta konsolu (web)"></h2>
+    <p data-en="The console needs a running ATOK server. Open it with ?api=https://your-server to point it at one."
+       data-tr="Konsol çalışan bir ATOK sunucusuna ihtiyaç duyar. Adresi ?api=https://sunucunuz ile verebilirsiniz."></p>
+    <a class="button" href="console/" data-en="Open console" data-tr="Konsolu aç"></a>
+  </section>
+  <p><small id="build"></small></p>
+</main>
+<script>
+  function setLang(l) {
+    document.documentElement.lang = l;
+    localStorage.setItem('atok.lang', l);
+    document.querySelectorAll('[data-en]').forEach((e) => (e.innerHTML = e.dataset[l]));
+  }
+  setLang(localStorage.getItem('atok.lang') || (navigator.language.startsWith('tr') ? 'tr' : 'en'));
+  const manifest = new URL('manifest.plist', location.href).href;
+  document.getElementById('ios-install').href = 'itms-services://?action=download-manifest&url=' + encodeURIComponent(manifest);
+  fetch('manifest.plist', { method: 'HEAD' }).then((r) => {
+    document.getElementById(r.ok ? 'ios-signed' : 'ios-unsigned').classList.remove('hidden');
+  });
+  fetch('build.txt').then((r) => (r.ok ? r.text() : '')).then((t) => (document.getElementById('build').textContent = t));
+</script>
+</body>
+</html>
