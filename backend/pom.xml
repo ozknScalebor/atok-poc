@@ -21,6 +21,7 @@
     <module>atok-contracts</module>
     <module>aydes-simulator</module>
     <module>atok-server</module>
+    <module>load-test</module>
     
   </modules>
 
