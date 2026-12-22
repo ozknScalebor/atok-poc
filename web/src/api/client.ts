@@ -21,7 +21,22 @@ export function setUnauthorizedHandler(handler: (() => void) | null) {
   onUnauthorized = handler;
 }
 
-export const apiBase = (import.meta.env.VITE_API_BASE as string | undefined) ?? '';
+/**
+ * Server origin. Same origin by default (dev proxy / nginx). A hosted console (e.g. GitHub Pages) can be
+ * pointed at a server once with ?api=https://atok.example.org; the choice is remembered in this browser.
+ */
+function resolveApiBase(): string {
+  const fromEnv = import.meta.env.VITE_API_BASE as string | undefined;
+  if (fromEnv) return fromEnv;
+  if (typeof window === 'undefined') return '';
+  const fromQuery = new URLSearchParams(window.location.search).get('api');
+  if (fromQuery !== null) {
+    localStorage.setItem('atok.api', fromQuery.replace(/\/+$/, ''));
+  }
+  return localStorage.getItem('atok.api') ?? '';
+}
+
+export const apiBase = resolveApiBase();
 
 export async function api<T>(path: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
   const headers = new Headers(init.headers);
