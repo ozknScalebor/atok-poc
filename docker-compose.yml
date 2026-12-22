@@ -1,0 +1,51 @@
+# Full PoC stack: two AYDES simulator instances (separate services), PostgreSQL/PostGIS, ATOK server, web console.
+#   docker compose up --build      → console on http://localhost:8081  (aym.admin / Atok.2026!)
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: atok
+      POSTGRES_USER: atok
+      POSTGRES_PASSWORD: atok
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atok"]
+      interval: 5s
+      retries: 20
+
+  # AYDES "core" services: identity, organisation, incident, symbology, tasks, SMS gateway, product inbox.
+  aydes-core:
+    build: { context: backend, dockerfile: Dockerfile, target: simulator }
+    command: ["--sim.enabled-services=identity,organization,incident,symbology,task,sms,inbox"]
+    ports: ["8090:8090"]
+
+  # AYDES GIS services on a separate host, as in the real institution: layers, geocoding, routing.
+  aydes-gis:
+    build: { context: backend, dockerfile: Dockerfile, target: simulator }
+    command: ["--sim.enabled-services=gis,routing"]
+    ports: ["8091:8090"]
+
+  atok-server:
+    build: { context: backend, dockerfile: Dockerfile, target: server }
+    depends_on:
+      postgres: { condition: service_healthy }
+      aydes-core: { condition: service_started }
+      aydes-gis: { condition: service_started }
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      ATOK_DB_URL: jdbc:postgresql://postgres:5432/atok
+      AYDES_BASE_URL: http://aydes-core:8090
+      AYDES_GIS_URL: http://aydes-gis:8090/gis/v1
+      AYDES_ROUTING_URL: http://aydes-gis:8090/routing/v1
+      ATOK_CORS_ORIGINS: http://localhost:8081,http://localhost:5173
+    volumes: [media:/data/media]
+    ports: ["8080:8080"]
+
+  web:
+    build: { context: web }
+    depends_on: [atok-server]
+    ports: ["8081:80"]
+
+volumes:
+  pgdata:
+  media:
