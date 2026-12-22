@@ -107,10 +107,13 @@ jobs:
         run: |
           xcodebuild -project ATOK.xcodeproj -scheme ATOK -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" \
-            CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM="" PRODUCT_BUNDLE_IDENTIFIER="$ATOK_BUNDLE_ID" build
+            ARCHS=arm64 EXCLUDED_ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM="" PRODUCT_BUNDLE_IDENTIFIER="$ATOK_BUNDLE_ID" build
+          mkdir -p "$GITHUB_WORKSPACE/mobile/dist"
           (cd "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator" && zip -qry "$GITHUB_WORKSPACE/mobile/dist/ATOK-simulator.app.zip" ATOK.app)
 
       - uses: actions/upload-artifact@v5
+        if: always()
         with:
           name: ios-ipa
           path: mobile/dist/
+          if-no-files-found: ignore

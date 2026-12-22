@@ -36,13 +36,24 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with:
-          path: artifacts
+          name: web-dist
+          path: artifacts/web-dist
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          name: android-apk
+          path: artifacts/android-apk
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          name: ios-ipa
+          path: artifacts/ios-ipa
       - name: Assemble site
         run: |
           mkdir -p site/console
           cp distribution/* site/
           cp -R artifacts/web-dist/. site/console/
-          [ -f artifacts/android-apk/ATOK.apk ] && cp artifacts/android-apk/ATOK.apk site/
+          if [ -f artifacts/android-apk/ATOK.apk ]; then cp artifacts/android-apk/ATOK.apk site/; fi
           if [ -f artifacts/ios-ipa/SIGNED ]; then
             cp artifacts/ios-ipa/ATOK.ipa artifacts/ios-ipa/manifest.plist site/
           elif [ -f artifacts/ios-ipa/ATOK-unsigned.ipa ]; then
