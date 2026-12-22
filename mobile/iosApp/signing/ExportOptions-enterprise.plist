@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists/PLIST-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Apple Developer Enterprise Program (in-house): no device list, for the organisation's own staff only. -->
+    <key>method</key>
+    <string>enterprise</string>
+    <key>signingStyle</key>
+    <string>manual</string>
+    <key>teamID</key>
+    <string>__TEAM_ID__</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>__BUNDLE_ID__</key>
+        <string>__PROFILE_NAME__</string>
+    </dict>
+    <key>manifest</key>
+    <dict>
+        <key>appURL</key>
+        <string>__BASE_URL__/ATOK.ipa</string>
+        <key>displayImageURL</key>
+        <string>__BASE_URL__/icon-57.png</string>
+        <key>fullSizeImageURL</key>
+        <string>__BASE_URL__/icon-512.png</string>
+    </dict>
+</dict>
+</plist>

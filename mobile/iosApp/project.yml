@@ -1,0 +1,51 @@
+# Xcode project definition. Generate the .xcodeproj with: cd mobile/iosApp && xcodegen generate
+name: ATOK
+options:
+  bundleIdPrefix: dev.atok
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ${ATOK_TEAM_ID}
+targets:
+  ATOK:
+    type: application
+    platform: iOS
+    sources:
+      - path: iosApp
+    info:
+      path: iosApp/Info.plist
+      properties:
+        CFBundleDisplayName: ATOK
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, tr]
+        UILaunchScreen: {}
+        CADisableMinimumFrameDurationOnPhone: true
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIBackgroundModes: [location, fetch]
+        NSLocationWhenInUseUsageDescription: "ATOK shares your position with the disaster command centre. / ATOK konumunuzu afet komuta merkeziyle paylaşır."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Location sharing continues in the background and with the screen locked during operations. / Operasyon sırasında konum paylaşımı arka planda ve ekran kilitliyken de sürer."
+        NSCameraUsageDescription: "Used to share photos from the field. / Sahadan fotoğraf paylaşmak için kullanılır."
+        NSMicrophoneUsageDescription: "Used for voice messages and calls. / Sesli mesaj ve görüşmeler için kullanılır."
+        # PoC only: allows plain HTTP to a local test server. Production uses HTTPS (ATS default).
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ${ATOK_BUNDLE_ID}
+        CODE_SIGN_STYLE: Manual
+        ENABLE_BITCODE: NO
+        OTHER_LDFLAGS: [-framework, Shared]
+        FRAMEWORK_SEARCH_PATHS: ["$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"]
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    preBuildScripts:
+      - name: Build Kotlin shared framework
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode

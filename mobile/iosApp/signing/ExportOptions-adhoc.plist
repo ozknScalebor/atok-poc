@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists/PLIST-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Ad Hoc: installs from a link on devices registered in the provisioning profile (max. 100 per device type a year). -->
+    <key>method</key>
+    <string>release-testing</string>
+    <key>signingStyle</key>
+    <string>manual</string>
+    <key>teamID</key>
+    <string>__TEAM_ID__</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>__BUNDLE_ID__</key>
+        <string>__PROFILE_NAME__</string>
+    </dict>
+    <key>compileBitcode</key>
+    <false/>
+    <key>thinning</key>
+    <string>&lt;none&gt;</string>
+    <!-- Lets iOS install the app over the air from the itms-services link. -->
+    <key>manifest</key>
+    <dict>
+        <key>appURL</key>
+        <string>__BASE_URL__/ATOK.ipa</string>
+        <key>displayImageURL</key>
+        <string>__BASE_URL__/icon-57.png</string>
+        <key>fullSizeImageURL</key>
+        <string>__BASE_URL__/icon-512.png</string>
+    </dict>
+</dict>
+</plist>
