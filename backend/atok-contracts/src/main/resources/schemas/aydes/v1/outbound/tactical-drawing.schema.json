@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/tactical-drawing.schema.json",
+  "title": "Tactical drawing",
+  "description": "Explicit geometry plus the source parameters it was built from (circle, ellipse, arrow), so AYDES can render it without ATOK logic (EK-1 C.7). Style is portable and also exported as SLD/SE.",
+  "allOf": [ { "$ref": "../common/geojson.schema.json#/$defs/Feature" } ],
+  "properties": {
+    "properties": {
+      "type": "object",
+      "required": ["drawingKind", "name", "style"],
+      "properties": {
+        "drawingKind": { "enum": ["POINT", "LINE", "POLYGON", "CIRCLE", "ELLIPSE", "ARROW", "FREEHAND", "TEXT"] },
+        "name": { "type": "string", "maxLength": 200 },
+        "style": {
+          "type": "object",
+          "properties": {
+            "strokeColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "strokeWidth": { "type": "number", "minimum": 0 },
+            "strokeDash": { "type": "array", "items": { "type": "number" } },
+            "fillColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "fillOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "text": { "type": "string" },
+            "fontSize": { "type": "number", "minimum": 1 }
+          }
+        },
+        "sourceParameters": {
+          "type": ["object", "null"],
+          "properties": {
+            "center": { "$ref": "../common/geojson.schema.json#/$defs/position" },
+            "radiusM": { "type": "number", "minimum": 0 },
+            "semiMajorM": { "type": "number", "minimum": 0 },
+            "semiMinorM": { "type": "number", "minimum": 0 },
+            "rotationDeg": { "type": "number" },
+            "arrowHead": { "enum": ["NONE", "END", "BOTH"] }
+          }
+        }
+      }
+    }
+  }
+}

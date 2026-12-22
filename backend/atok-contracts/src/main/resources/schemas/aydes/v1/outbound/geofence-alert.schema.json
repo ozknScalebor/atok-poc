@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/geofence-alert.schema.json",
+  "title": "Geofence enter/exit alert",
+  "allOf": [ { "$ref": "../common/geojson.schema.json#/$defs/Feature" } ],
+  "properties": {
+    "geometry": { "$ref": "../common/geojson.schema.json#/$defs/Point" },
+    "properties": {
+      "type": "object",
+      "required": ["alertId", "geofenceId", "geofenceName", "personnelId", "transition", "occurredAt"],
+      "properties": {
+        "alertId": { "type": "string" },
+        "geofenceId": { "type": "string" },
+        "geofenceName": { "type": "string" },
+        "personnelId": { "type": "string" },
+        "transition": { "enum": ["ENTER", "EXIT"] },
+        "occurredAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

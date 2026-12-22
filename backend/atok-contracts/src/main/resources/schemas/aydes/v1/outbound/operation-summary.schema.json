@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/operation-summary.schema.json",
+  "title": "Operation summary",
+  "type": "object",
+  "required": ["periodStart", "periodEnd", "knownPersonnel", "onlinePersonnel", "tasksByStatus", "geofenceAlerts", "messages", "drawings", "symbols"],
+  "properties": {
+    "periodStart": { "type": "string", "format": "date-time" },
+    "periodEnd": { "type": "string", "format": "date-time" },
+    "knownPersonnel": { "type": "integer", "minimum": 0 },
+    "onlinePersonnel": { "type": "integer", "minimum": 0 },
+    "tasksByStatus": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "geofenceAlerts": { "type": "integer", "minimum": 0 },
+    "messages": { "type": "integer", "minimum": 0 },
+    "drawings": { "type": "integer", "minimum": 0 },
+    "symbols": { "type": "integer", "minimum": 0 }
+  }
+}

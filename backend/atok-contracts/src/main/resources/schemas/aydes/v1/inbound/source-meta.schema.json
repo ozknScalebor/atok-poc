@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/inbound/source-meta.schema.json",
+  "title": "Source metadata carried by every AYDES master record",
+  "description": "ATOK keeps only approved cache copies of AYDES master data; each copy keeps the source id, version and sync time (EK-1 C.2).",
+  "type": "object",
+  "required": ["sourceSystem", "sourceId", "sourceVersion", "updatedAt"],
+  "properties": {
+    "sourceSystem": { "const": "AYDES" },
+    "sourceId": { "type": "string" },
+    "sourceVersion": { "type": "integer", "minimum": 1 },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}

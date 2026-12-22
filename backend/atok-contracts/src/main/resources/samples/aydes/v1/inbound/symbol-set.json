@@ -1,0 +1,15 @@
+{
+  "setId": "AFAD-EMERGENCY",
+  "version": "2026.1",
+  "symbols": [
+    {
+      "code": "COLLAPSED_BUILDING",
+      "nameTr": "Yıkılmış bina",
+      "nameEn": "Collapsed building",
+      "category": "DAMAGE",
+      "color": "#B71C1C",
+      "shape": "square",
+      "glyph": "YB"
+    }
+  ]
+}

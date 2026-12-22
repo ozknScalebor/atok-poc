@@ -1,0 +1,19 @@
+{
+  "institutionId": "INST-AFAD-06",
+  "name": "AFAD Ankara",
+  "type": "AFAD",
+  "groupCode": "GRP-AFAD",
+  "verified": true,
+  "teams": [
+    {
+      "teamId": "TEAM-AFAD-06-1",
+      "name": "Search and Rescue 1"
+    }
+  ],
+  "meta": {
+    "sourceSystem": "AYDES",
+    "sourceId": "INST-AFAD-06",
+    "sourceVersion": 3,
+    "updatedAt": "2026-12-20T08:00:00Z"
+  }
+}

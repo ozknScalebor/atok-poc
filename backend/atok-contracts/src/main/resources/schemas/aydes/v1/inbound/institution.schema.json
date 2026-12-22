@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/inbound/institution.schema.json",
+  "title": "AYDES institution (with group code and NGO verification)",
+  "type": "object",
+  "required": ["institutionId", "name", "type", "groupCode", "verified", "meta"],
+  "properties": {
+    "institutionId": { "type": "string" },
+    "name": { "type": "string" },
+    "type": { "enum": ["AFAD", "PUBLIC", "NGO", "ACCREDITED", "VOLUNTEER", "FOREIGN"] },
+    "groupCode": { "type": "string", "description": "Communication outside the group needs AYM approval." },
+    "verified": { "type": "boolean" },
+    "teams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["teamId", "name"],
+        "properties": { "teamId": { "type": "string" }, "name": { "type": "string" } }
+      }
+    },
+    "meta": { "$ref": "source-meta.schema.json" }
+  }
+}

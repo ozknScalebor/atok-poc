@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "productType": "OPERATION_SUMMARY",
+  "productId": "ops-20261222T10",
+  "commonIncidentId": "TR-2026-EQ-000123",
+  "version": 1,
+  "lifecycleStatus": "CREATED",
+  "accessClass": "INTERNAL",
+  "deliveryMode": "PUSH",
+  "sourceSystem": "ATOK",
+  "producedAt": "2026-12-22T10:15:30Z",
+  "crs": "OGC:CRS84",
+  "payload": {
+    "periodStart": "2026-12-22T09:00:00Z",
+    "periodEnd": "2026-12-22T10:00:00Z",
+    "knownPersonnel": 10000,
+    "onlinePersonnel": 8250,
+    "tasksByStatus": {
+      "NEW": 4,
+      "IN_PROGRESS": 12,
+      "DONE": 30
+    },
+    "geofenceAlerts": 17,
+    "messages": 5321,
+    "drawings": 14,
+    "symbols": 42
+  }
+}

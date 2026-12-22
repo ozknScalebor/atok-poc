@@ -1,0 +1,20 @@
+{
+  "personnelId": "P000001",
+  "username": "user00001",
+  "fullName": "Ayşe Yılmaz",
+  "callSign": "ANKARA-01",
+  "category": "AFAD_STAFF",
+  "institutionId": "INST-AFAD-06",
+  "teamId": "TEAM-AFAD-06-1",
+  "phone": "+905550000001",
+  "roles": [
+    "FIELD_PERSONNEL"
+  ],
+  "active": true,
+  "meta": {
+    "sourceSystem": "AYDES",
+    "sourceId": "P000001",
+    "sourceVersion": 3,
+    "updatedAt": "2026-12-20T08:00:00Z"
+  }
+}

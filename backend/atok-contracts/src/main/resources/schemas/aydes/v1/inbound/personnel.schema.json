@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/inbound/personnel.schema.json",
+  "title": "AYDES personnel record (authorization source)",
+  "type": "object",
+  "required": ["personnelId", "username", "fullName", "category", "institutionId", "roles", "active", "meta"],
+  "properties": {
+    "personnelId": { "type": "string", "pattern": "^P[0-9]{6}$" },
+    "username": { "type": "string" },
+    "fullName": { "type": "string" },
+    "callSign": { "type": ["string", "null"] },
+    "category": { "enum": ["AFAD_STAFF", "NGO", "ACCREDITED", "VOLUNTEER", "FOREIGN"] },
+    "institutionId": { "type": "string" },
+    "teamId": { "type": ["string", "null"] },
+    "phone": { "type": ["string", "null"] },
+    "roles": { "type": "array", "items": { "type": "string" } },
+    "active": { "type": "boolean" },
+    "meta": { "$ref": "source-meta.schema.json" }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "commonIncidentId": "TR-2026-EQ-000123",
+  "title": "Exercise earthquake",
+  "type": "EXERCISE",
+  "status": "ACTIVE",
+  "startedAt": "2026-12-22T06:00:00Z",
+  "center": {
+    "type": "Point",
+    "coordinates": [
+      32.8597,
+      39.9334
+    ]
+  },
+  "provinces": [
+    "Ankara"
+  ],
+  "meta": {
+    "sourceSystem": "AYDES",
+    "sourceId": "TR-2026-EQ-000123",
+    "sourceVersion": 3,
+    "updatedAt": "2026-12-20T08:00:00Z"
+  }
+}

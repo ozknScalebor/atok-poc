@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/inbound/task.schema.json",
+  "title": "AYDES task record",
+  "type": "object",
+  "required": ["taskId", "commonIncidentId", "taskType", "title", "status", "meta"],
+  "properties": {
+    "taskId": { "type": "string" },
+    "commonIncidentId": { "type": "string" },
+    "taskType": { "type": "string" },
+    "title": { "type": "string" },
+    "description": { "type": ["string", "null"] },
+    "status": { "enum": ["NEW", "ASSIGNED", "IN_PROGRESS", "DONE", "CANCELLED"] },
+    "assigneeTeamId": { "type": ["string", "null"] },
+    "location": { "oneOf": [ { "$ref": "../common/geojson.schema.json#/$defs/Point" }, { "type": "null" } ] },
+    "meta": { "$ref": "source-meta.schema.json" }
+  }
+}

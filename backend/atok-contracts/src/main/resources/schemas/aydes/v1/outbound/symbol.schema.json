@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/symbol.schema.json",
+  "title": "Emergency symbol placement",
+  "description": "The institutional symbol code is preserved (EK-1 C.7).",
+  "allOf": [ { "$ref": "../common/geojson.schema.json#/$defs/Feature" } ],
+  "properties": {
+    "geometry": { "$ref": "../common/geojson.schema.json#/$defs/Point" },
+    "properties": {
+      "type": "object",
+      "required": ["symbolCode", "symbolSetVersion", "status", "updatedBy", "updatedAt"],
+      "properties": {
+        "symbolCode": { "type": "string", "pattern": "^[A-Z0-9_.-]{2,32}$" },
+        "symbolSetVersion": { "type": "string" },
+        "label": { "type": ["string", "null"], "maxLength": 200 },
+        "rotationDeg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "status": { "enum": ["ACTIVE", "DELETED"] },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

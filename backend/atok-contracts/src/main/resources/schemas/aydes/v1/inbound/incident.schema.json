@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/inbound/incident.schema.json",
+  "title": "AYDES incident",
+  "type": "object",
+  "required": ["commonIncidentId", "title", "type", "status", "startedAt", "center", "meta"],
+  "properties": {
+    "commonIncidentId": { "type": "string", "pattern": "^TR-[0-9]{4}-[A-Z]{2,4}-[0-9]{6}$" },
+    "title": { "type": "string" },
+    "type": { "enum": ["EARTHQUAKE", "FLOOD", "FIRE", "LANDSLIDE", "AVALANCHE", "INDUSTRIAL", "EXERCISE"] },
+    "status": { "enum": ["ACTIVE", "CLOSED"] },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "center": { "$ref": "../common/geojson.schema.json#/$defs/Point" },
+    "provinces": { "type": "array", "items": { "type": "string" } },
+    "meta": { "$ref": "source-meta.schema.json" }
+  }
+}

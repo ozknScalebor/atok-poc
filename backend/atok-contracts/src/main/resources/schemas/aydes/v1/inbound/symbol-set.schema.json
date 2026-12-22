@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/inbound/symbol-set.schema.json",
+  "title": "AYDES emergency symbol set and styles",
+  "type": "object",
+  "required": ["setId", "version", "symbols"],
+  "properties": {
+    "setId": { "type": "string" },
+    "version": { "type": "string" },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "nameTr", "nameEn", "category", "color", "shape"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[A-Z0-9_.-]{2,32}$" },
+          "nameTr": { "type": "string" },
+          "nameEn": { "type": "string" },
+          "category": { "type": "string" },
+          "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "shape": { "enum": ["circle", "square", "triangle", "diamond", "star", "cross"] },
+          "glyph": { "type": "string", "maxLength": 3 }
+        }
+      }
+    }
+  }
+}

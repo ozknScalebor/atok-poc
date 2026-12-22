@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/media.schema.json",
+  "title": "Media reference",
+  "description": "Only metadata and an ATOK access URL are sent. Media bytes are not copied to AYDES (EK-1 C.2).",
+  "type": "object",
+  "required": ["mediaId", "contentType", "sizeBytes", "sha256", "accessUrl", "uploadedBy", "uploadedAt"],
+  "properties": {
+    "mediaId": { "type": "string" },
+    "contentType": { "type": "string" },
+    "sizeBytes": { "type": "integer", "minimum": 0 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "capturedAt": { "type": ["string", "null"], "format": "date-time" },
+    "location": {
+      "oneOf": [ { "$ref": "../common/geojson.schema.json#/$defs/Point" }, { "type": "null" } ]
+    },
+    "accessUrl": { "type": "string", "format": "uri-reference" },
+    "uploadedBy": { "type": "string" },
+    "uploadedAt": { "type": "string", "format": "date-time" }
+  }
+}

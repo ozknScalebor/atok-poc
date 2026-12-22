@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/product-envelope.schema.json",
+  "title": "ATOK -> AYDES product envelope",
+  "description": "Every product that ATOK prepares for AYDES (EK-1 C.4) carries the common incident id, product id, version, lifecycle status and access class. The payload is validated by the schema selected by productType.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "productType", "productId", "commonIncidentId", "version",
+    "lifecycleStatus", "accessClass", "deliveryMode", "sourceSystem", "producedAt", "crs", "payload"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "productType": {
+      "enum": [
+        "CURRENT_LOCATION", "LOCATION_HISTORY", "SYMBOL", "TACTICAL_DRAWING", "TASK",
+        "GEOFENCE_ALERT", "MEDIA", "ANALYSIS_RESULT", "OPERATION_SUMMARY"
+      ]
+    },
+    "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "commonIncidentId": {
+      "description": "Common incident id shared by ATOK and AYDES (EK-1 C.5). NONE when the product is not bound to an incident.",
+      "type": "string",
+      "pattern": "^(TR-[0-9]{4}-[A-Z]{2,4}-[0-9]{6}|NONE)$"
+    },
+    "version": { "type": "integer", "minimum": 1 },
+    "lifecycleStatus": { "enum": ["CREATED", "UPDATED", "DELETED", "ARCHIVED"] },
+    "accessClass": { "enum": ["PUBLIC", "INTERNAL", "RESTRICTED", "CONFIDENTIAL"] },
+    "deliveryMode": {
+      "description": "PUSH: ATOK sends the product to AYDES. SERVE: AYDES reads it from the ATOK API (high-frequency data is not copied, EK-1 C.2).",
+      "enum": ["PUSH", "SERVE"]
+    },
+    "sourceSystem": { "const": "ATOK" },
+    "producedAt": { "type": "string", "format": "date-time" },
+    "crs": {
+      "description": "Coordinate reference system of every geometry in the payload. Axis order is longitude, latitude.",
+      "const": "OGC:CRS84"
+    },
+    "payload": { "type": "object" }
+  },
+  "allOf": [
+    { "if": { "properties": { "productType": { "const": "CURRENT_LOCATION" } } },
+      "then": { "properties": { "payload": { "$ref": "current-location.schema.json" } } } },
+    { "if": { "properties": { "productType": { "const": "LOCATION_HISTORY" } } },
+      "then": { "properties": { "payload": { "$ref": "location-history.schema.json" } } } },
+    { "if": { "properties": { "productType": { "const": "SYMBOL" } } },
+      "then": { "properties": { "payload": { "$ref": "symbol.schema.json" } } } },
+    { "if": { "properties": { "productType": { "const": "TACTICAL_DRAWING" } } },
+      "then": { "properties": { "payload": { "$ref": "tactical-drawing.schema.json" } } } },
+    { "if": { "properties": { "productType": { "const": "TASK" } } },
+      "then": { "properties": { "payload": { "$ref": "task.schema.json" } } } },
+    { "if": { "properties": { "productType": { "const": "GEOFENCE_ALERT" } } },
+      "then": { "properties": { "payload": { "$ref": "geofence-alert.schema.json" } } } },
+    { "if": { "properties": { "productType": { "const": "MEDIA" } } },
+      "then": { "properties": { "payload": { "$ref": "media.schema.json" } } } },
+    { "if": { "properties": { "productType": { "const": "ANALYSIS_RESULT" } } },
+      "then": { "properties": { "payload": { "$ref": "analysis-result.schema.json" } } } },
+    { "if": { "properties": { "productType": { "const": "OPERATION_SUMMARY" } } },
+      "then": { "properties": { "payload": { "$ref": "operation-summary.schema.json" } } } }
+  ]
+}

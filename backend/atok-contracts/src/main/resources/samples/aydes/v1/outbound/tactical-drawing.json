@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "productType": "TACTICAL_DRAWING",
+  "productId": "drw-41a9",
+  "commonIncidentId": "TR-2026-EQ-000123",
+  "version": 3,
+  "lifecycleStatus": "UPDATED",
+  "accessClass": "RESTRICTED",
+  "deliveryMode": "PUSH",
+  "sourceSystem": "ATOK",
+  "producedAt": "2026-12-22T10:15:30Z",
+  "crs": "OGC:CRS84",
+  "payload": {
+    "type": "Feature",
+    "id": "drw-41a9",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            32.85,
+            39.92
+          ],
+          [
+            32.86,
+            39.92
+          ],
+          [
+            32.86,
+            39.93
+          ],
+          [
+            32.85,
+            39.93
+          ],
+          [
+            32.85,
+            39.92
+          ]
+        ]
+      ]
+    },
+    "properties": {
+      "drawingKind": "CIRCLE",
+      "name": "Search sector A",
+      "style": {
+        "strokeColor": "#D32F2F",
+        "strokeWidth": 2,
+        "fillColor": "#D32F2F",
+        "fillOpacity": 0.2
+      },
+      "sourceParameters": {
+        "center": [
+          32.855,
+          39.925
+        ],
+        "radiusM": 500
+      }
+    }
+  }
+}

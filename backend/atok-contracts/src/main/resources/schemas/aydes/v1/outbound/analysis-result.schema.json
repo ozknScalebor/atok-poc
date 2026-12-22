@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/analysis-result.schema.json",
+  "title": "Analysis result",
+  "type": "object",
+  "required": ["analysisType", "input", "results", "generatedAt"],
+  "properties": {
+    "analysisType": { "enum": ["NEAREST_PERSONNEL"] },
+    "input": {
+      "type": "object",
+      "required": ["point", "limit"],
+      "properties": {
+        "point": { "$ref": "../common/geojson.schema.json#/$defs/Point" },
+        "limit": { "type": "integer", "minimum": 1 },
+        "teamId": { "type": ["string", "null"] }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["personnelId", "distanceM"],
+        "properties": {
+          "personnelId": { "type": "string" },
+          "distanceM": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "generatedAt": { "type": "string", "format": "date-time" }
+  }
+}

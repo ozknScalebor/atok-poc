@@ -1,0 +1,22 @@
+{
+  "taskId": "AYDES-T-0001",
+  "commonIncidentId": "TR-2026-EQ-000123",
+  "taskType": "DAMAGE_ASSESSMENT",
+  "title": "Assess school building",
+  "description": null,
+  "status": "NEW",
+  "assigneeTeamId": "TEAM-AFAD-06-1",
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      32.86,
+      39.93
+    ]
+  },
+  "meta": {
+    "sourceSystem": "AYDES",
+    "sourceId": "AYDES-T-0001",
+    "sourceVersion": 3,
+    "updatedAt": "2026-12-20T08:00:00Z"
+  }
+}

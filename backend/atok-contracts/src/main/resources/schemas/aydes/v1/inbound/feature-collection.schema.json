@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/inbound/feature-collection.schema.json",
+  "title": "AYDES reference layer (OGC API Features items response, RFC 7946)",
+  "$ref": "../common/geojson.schema.json#/$defs/FeatureCollection"
+}

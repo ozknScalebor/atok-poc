@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/current-location.schema.json",
+  "title": "Current personnel locations (served, not copied)",
+  "allOf": [ { "$ref": "../common/geojson.schema.json#/$defs/FeatureCollection" } ],
+  "properties": {
+    "features": {
+      "items": {
+        "properties": {
+          "geometry": { "$ref": "../common/geojson.schema.json#/$defs/Point" },
+          "properties": {
+            "type": "object",
+            "required": ["personnelId", "online", "recordedAt"],
+            "properties": {
+              "personnelId": { "type": "string" },
+              "callSign": { "type": ["string", "null"] },
+              "institutionId": { "type": ["string", "null"] },
+              "teamId": { "type": ["string", "null"] },
+              "online": { "type": "boolean" },
+              "accuracyM": { "type": ["number", "null"], "minimum": 0 },
+              "recordedAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

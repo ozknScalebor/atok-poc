@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/location-history.schema.json",
+  "title": "Location history track of one person (served, not copied)",
+  "allOf": [ { "$ref": "../common/geojson.schema.json#/$defs/Feature" } ],
+  "properties": {
+    "geometry": { "$ref": "../common/geojson.schema.json#/$defs/LineString" },
+    "properties": {
+      "type": "object",
+      "required": ["personnelId", "from", "to", "timestamps"],
+      "properties": {
+        "personnelId": { "type": "string" },
+        "from": { "type": "string", "format": "date-time" },
+        "to": { "type": "string", "format": "date-time" },
+        "timestamps": { "type": "array", "items": { "type": "string", "format": "date-time" } }
+      }
+    }
+  }
+}

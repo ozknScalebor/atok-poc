@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.atok.dev/aydes/v1/outbound/task.schema.json",
+  "title": "Task record",
+  "description": "Every task type has one master system (EK-1 C.5). sourceSystem + sourceId prevent duplicate tasks.",
+  "type": "object",
+  "required": ["taskId", "taskType", "masterSystem", "sourceSystem", "sourceId", "title", "status", "updatedAt"],
+  "properties": {
+    "taskId": { "type": "string" },
+    "taskType": { "type": "string" },
+    "masterSystem": { "enum": ["ATOK", "AYDES"] },
+    "sourceSystem": { "enum": ["ATOK", "AYDES"] },
+    "sourceId": { "type": "string" },
+    "title": { "type": "string", "maxLength": 300 },
+    "description": { "type": ["string", "null"] },
+    "status": { "enum": ["NEW", "ASSIGNED", "IN_PROGRESS", "DONE", "CANCELLED"] },
+    "assignee": {
+      "type": ["object", "null"],
+      "properties": {
+        "personnelId": { "type": ["string", "null"] },
+        "teamId": { "type": ["string", "null"] }
+      }
+    },
+    "location": {
+      "oneOf": [ { "$ref": "../common/geojson.schema.json#/$defs/Point" }, { "type": "null" } ]
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}

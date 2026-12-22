@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "AA-1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.86,
+          39.93
+        ]
+      },
+      "properties": {
+        "name": "Assembly area 1",
+        "capacity": 2000
+      }
+    }
+  ]
+}
