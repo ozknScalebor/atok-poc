@@ -19,6 +19,7 @@
 
   <modules>
     <module>atok-contracts</module>
+    <module>aydes-simulator</module>
     
   </modules>
 

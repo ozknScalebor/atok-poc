@@ -1,0 +1,27 @@
+server:
+  port: ${PORT:8090}
+spring:
+  application:
+    name: aydes-simulator
+  threads:
+    virtual:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+sim:
+  # Number of generated field personnel (user00001 ... userNNNNN).
+  personnel-count: ${SIM_PERSONNEL_COUNT:10000}
+  # Number of generated AYM operator accounts (op001 ... opNNN) for load tests.
+  operator-count: ${SIM_OPERATOR_COUNT:50}
+  seed: 2026
+  # Every simulated account uses this password (directory bind is simulated).
+  default-password: ${SIM_DEFAULT_PASSWORD:Atok.2026!}
+  # Shared key ATOK sends in X-Api-Key. Service-to-service auth is still undefined in EK-1 (mTLS / OAuth2 later).
+  api-key: ${SIM_API_KEY:dev-aydes-key}
+  # Which logical AYDES services this instance exposes. Run several instances to simulate separate services.
+  enabled-services: ${SIM_SERVICES:identity,organization,incident,gis,symbology,task,routing,inbox,sms}
+  # Mutate one AYDES task every 60 seconds so ATOK sync has something to pick up (0 disables).
+  task-churn-seconds: 60

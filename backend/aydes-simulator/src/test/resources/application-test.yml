@@ -1,0 +1,4 @@
+sim:
+  personnel-count: 200
+  operator-count: 3
+  task-churn-seconds: 0
