@@ -20,6 +20,7 @@
   <modules>
     <module>atok-contracts</module>
     <module>aydes-simulator</module>
+    <module>atok-server</module>
     
   </modules>
 

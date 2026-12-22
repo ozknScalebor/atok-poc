@@ -1,0 +1,23 @@
+package dev.atok.server.shared.realtime;
+
+import dev.atok.server.shared.CurrentUser;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
+@RestController
+public class StreamController {
+
+    private final RealtimeHub hub;
+
+    public StreamController(RealtimeHub hub) {
+        this.hub = hub;
+    }
+
+    /** Server-sent events: message, receipt, task, notification, call; operators also positions, alert, drawing, symbol. */
+    @GetMapping(path = "/api/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public SseEmitter stream(CurrentUser user) {
+        return hub.connect(user);
+    }
+}

@@ -15,7 +15,12 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class AydesSimulatorApplication {
 
+    /** Own config name so the simulator jar can sit on another application's classpath without clashing. */
+    public static final String CONFIG_NAME = "aydes-simulator";
+
     public static void main(String[] args) {
-        SpringApplication.run(AydesSimulatorApplication.class, args);
+        SpringApplication app = new SpringApplication(AydesSimulatorApplication.class);
+        app.setDefaultProperties(java.util.Map.of("spring.config.name", CONFIG_NAME));
+        app.run(args);
     }
 }

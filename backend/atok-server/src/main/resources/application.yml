@@ -1,0 +1,85 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  tomcat:
+    threads:
+      max: 400
+    max-connections: 20000
+    accept-count: 1000
+
+spring:
+  application:
+    name: atok-server
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${ATOK_DB_URL:jdbc:h2:mem:atok;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1}
+    username: ${ATOK_DB_USER:sa}
+    password: ${ATOK_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${ATOK_DB_POOL:40}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 55MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+springdoc:
+  api-docs:
+    path: /api/docs
+  swagger-ui:
+    path: /api/docs/ui
+
+atok:
+  security:
+    # HS256 key for the PoC token issuer. Production: Keycloak (OIDC) and asymmetric keys via JWKS.
+    jwt-secret: ${ATOK_JWT_SECRET:atok-poc-dev-secret-change-me-0123456789abcdef}
+    # Key AYDES uses to read SERVE products (/ogc/**). Production: OAuth2 client credentials + mTLS.
+    service-api-key: ${ATOK_SERVICE_API_KEY:dev-atok-service-key}
+    cors-origins: ${ATOK_CORS_ORIGINS:http://localhost:5173,http://localhost:4173}
+  auth:
+    # PoC only: return the one-time code in the login response so demos and load tests can run without SMS.
+    expose-dev-otp: ${ATOK_EXPOSE_DEV_OTP:true}
+  aydes:
+    base-url: ${AYDES_BASE_URL:http://localhost:8090}
+    identity-url: ${AYDES_IDENTITY_URL:${atok.aydes.base-url}/identity/v1}
+    organization-url: ${AYDES_ORGANIZATION_URL:${atok.aydes.base-url}/organization/v1}
+    incident-url: ${AYDES_INCIDENT_URL:${atok.aydes.base-url}/incident/v1}
+    gis-url: ${AYDES_GIS_URL:${atok.aydes.base-url}/gis/v1}
+    symbology-url: ${AYDES_SYMBOLOGY_URL:${atok.aydes.base-url}/symbology/v1}
+    task-url: ${AYDES_TASK_URL:${atok.aydes.base-url}/task/v1}
+    routing-url: ${AYDES_ROUTING_URL:${atok.aydes.base-url}/routing/v1}
+    inbox-url: ${AYDES_INBOX_URL:${atok.aydes.base-url}/inbox/v1}
+    sms-url: ${AYDES_SMS_URL:${atok.aydes.base-url}/sms/v1}
+    api-key: ${AYDES_API_KEY:dev-aydes-key}
+    timeout-ms: 3000
+    # DRY_RUN: products are prepared and validated but never sent. SEND: pushed to the AYDES inbox.
+    outbound-mode: ${AYDES_OUTBOUND_MODE:DRY_RUN}
+    sync-interval-seconds: 60
+  tasks:
+    # Master system per task type (EK-1 C.5). Only ATOK-mastered types can be created in ATOK.
+    master-systems:
+      SEARCH_RESCUE: ATOK
+      FIELD_REPORT: ATOK
+      EVACUATION: ATOK
+      DAMAGE_ASSESSMENT: AYDES
+      LOGISTICS: AYDES
+  tracking:
+    history-per-user: 300
+  media:
+    storage-dir: ${ATOK_MEDIA_DIR:./data/media}
+    sfu-url: ${ATOK_SFU_URL:wss://sfu.example.invalid}
+
+logging:
+  level:
+    dev.atok: INFO

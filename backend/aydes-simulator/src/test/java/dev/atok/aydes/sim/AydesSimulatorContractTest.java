@@ -19,7 +19,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /** Provider-side contract tests: every simulated AYDES response must match the published inbound schemas. */
-@SpringBootTest
+@SpringBootTest(properties = "spring.config.name=" + AydesSimulatorApplication.CONFIG_NAME)
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class AydesSimulatorContractTest {

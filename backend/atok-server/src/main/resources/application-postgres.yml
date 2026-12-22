@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${ATOK_DB_URL:jdbc:postgresql://localhost:5432/atok}
+    username: ${ATOK_DB_USER:atok}
+    password: ${ATOK_DB_PASSWORD:atok}
